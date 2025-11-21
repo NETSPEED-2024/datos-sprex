@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Formatos para WhatsApp</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            color: #25D366;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #128C7E;
+        }
+        textarea {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        .muestra-group {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        .muestra-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #25D366;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            min-width: 120px;
+        }
+        .checkbox-item input {
+            width: auto;
+            margin-right: 5px;
+        }
+        .additional-muestra {
+            display: none;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generador de Formatos para WhatsApp</h1>
+
+        <div class="form-group">
+            <label for="base">Base de Identificación (ej: 203):</label>
+            <input type="text" id="base" placeholder="Ejemplo: 203" value="203">
+        </div>
+
+        <div class="form-group">
+            <label for="fecha">Fecha (ej: 201125):</label>
+            <input type="text" id="fecha" placeholder="Ejemplo: 201125" value="201125">
+        </div>
+
+        <h3>Muestras Obligatorias</h3>
+        <div class="muestra-group">
+            <div class="muestra-header">R002</div>
+            <div class="form-group">
+                <label for="ph_R002">pH:</label>
+                <input type="text" id="ph_R002" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_R002">Ca (mg/L):</label>
+                <input type="text" id="ca_R002" placeholder="Ejemplo: 40 o 660">
+            </div>
+        </div>
+
+        <div class="muestra-group">
+            <div class="muestra-header">R003</div>
+            <div class="form-group">
+                <label for="ph_R003">pH:</label>
+                <input type="text" id="ph_R003" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_R003">Ca (mg/L):</label>
+                <input type="text" id="ca_R003" placeholder="Ejemplo: 40 o 660">
+            </div>
+        </div>
+
+        <div class="muestra-group">
+            <div class="muestra-header">R004</div>
+            <div class="form-group">
+                <label for="ph_R004">pH:</label>
+                <input type="text" id="ph_R004" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_R004">Ca (mg/L):</label>
+                <input type="text" id="ca_R004" placeholder="Ejemplo: 40 o 660">
+            </div>
+        </div>
+
+        <h3>Muestras Adicionales (Opcionales)</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_R001" onchange="toggleMuestra('R001')">
+                <label for="check_R001">R001</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_FP01A" onchange="toggleMuestra('FP01A')">
+                <label for="check_FP01A">FP01A</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_FP02A" onchange="toggleMuestra('FP02A')">
+                <label for="check_FP02A">FP02A</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_V009" onchange="toggleMuestra('V009')">
+                <label for="check_V009">V009</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_V010" onchange="toggleMuestra('V010')">
+                <label for="check_V010">V010</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_V011A" onchange="toggleMuestra('V011A')">
+                <label for="check_V011A">V011A</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_V011B" onchange="toggleMuestra('V011B')">
+                <label for="check_V011B">V011B</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check_V011C" onchange="toggleMuestra('V011C')">
+                <label for="check_V011C">V011C</label>
+            </div>
+        </div>
+
+        <!-- Campos para muestras adicionales (ocultos inicialmente) -->
+        <div id="muestra_R001" class="additional-muestra">
+            <div class="muestra-header">R001</div>
+            <div class="form-group">
+                <label for="ph_R001">pH:</label>
+                <input type="text" id="ph_R001" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_R001">Ca (mg/L):</label>
+                <input type="text" id="ca_R001" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_R001">Li (mg/L):</label>
+                <input type="text" id="li_R001" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_FP01A" class="additional-muestra">
+            <div class="muestra-header">FP01A</div>
+            <div class="form-group">
+                <label for="ph_FP01A">pH:</label>
+                <input type="text" id="ph_FP01A" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_FP01A">Ca (mg/L):</label>
+                <input type="text" id="ca_FP01A" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_FP01A">Li (mg/L):</label>
+                <input type="text" id="li_FP01A" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_FP02A" class="additional-muestra">
+            <div class="muestra-header">FP02A</div>
+            <div class="form-group">
+                <label for="ph_FP02A">pH:</label>
+                <input type="text" id="ph_FP02A" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_FP02A">Ca (mg/L):</label>
+                <input type="text" id="ca_FP02A" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_FP02A">Li (mg/L):</label>
+                <input type="text" id="li_FP02A" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_V009" class="additional-muestra">
+            <div class="muestra-header">V009</div>
+            <div class="form-group">
+                <label for="ph_V009">pH:</label>
+                <input type="text" id="ph_V009" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_V009">Ca (mg/L):</label>
+                <input type="text" id="ca_V009" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_V009">Li (mg/L):</label>
+                <input type="text" id="li_V009" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_V010" class="additional-muestra">
+            <div class="muestra-header">V010</div>
+            <div class="form-group">
+                <label for="ph_V010">pH:</label>
+                <input type="text" id="ph_V010" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_V010">Ca (mg/L):</label>
+                <input type="text" id="ca_V010" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_V010">Li (mg/L):</label>
+                <input type="text" id="li_V010" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_V011A" class="additional-muestra">
+            <div class="muestra-header">V011A</div>
+            <div class="form-group">
+                <label for="ph_V011A">pH:</label>
+                <input type="text" id="ph_V011A" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_V011A">Ca (mg/L):</label>
+                <input type="text" id="ca_V011A" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_V011A">Li (mg/L):</label>
+                <input type="text" id="li_V011A" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_V011B" class="additional-muestra">
+            <div class="muestra-header">V011B</div>
+            <div class="form-group">
+                <label for="ph_V011B">pH:</label>
+                <input type="text" id="ph_V011B" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_V011B">Ca (mg/L):</label>
+                <input type="text" id="ca_V011B" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_V011B">Li (mg/L):</label>
+                <input type="text" id="li_V011B" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <div id="muestra_V011C" class="additional-muestra">
+            <div class="muestra-header">V011C</div>
+            <div class="form-group">
+                <label for="ph_V011C">pH:</label>
+                <input type="text" id="ph_V011C" placeholder="Ejemplo: 11.53">
+            </div>
+            <div class="form-group">
+                <label for="ca_V011C">Ca (mg/L):</label>
+                <input type="text" id="ca_V011C" placeholder="Ejemplo: 40 o 660">
+            </div>
+            <div class="form-group">
+                <label for="li_V011C">Li (mg/L):</label>
+                <input type="text" id="li_V011C" placeholder="Ejemplo: 10 o 50">
+            </div>
+        </div>
+
+        <button onclick="generarFormatos()">Generar Formatos</button>
+
+        <h3>Resultado (copia y pega en WhatsApp):</h3>
+        <textarea id="resultado" readonly></textarea>
+    </div>
+
+    <script>
+        // Función para mostrar/ocultar campos de muestras adicionales
+        function toggleMuestra(muestraId) {
+            const checkbox = document.getElementById(`check_${muestraId}`);
+            const muestraDiv = document.getElementById(`muestra_${muestraId}`);
+            if (checkbox.checked) {
+                muestraDiv.style.display = 'block';
+            } else {
+                muestraDiv.style.display = 'none';
+            }
+        }
+
+        // Función para formatear el valor de Ca
+        function formatearCa(valor) {
+            return parseFloat(valor) < 50 ? "<50 mg/L" : `${valor} mg/L`;
+        }
+
+        // Función para obtener la fecha actual en formato ddmmaa
+        function obtenerFechaActual() {
+            const hoy = new Date();
+            const dia = hoy.getDate().toString().padStart(2, '0');
+            const mes = (hoy.getMonth() + 1).toString().padStart(2, '0');
+            const anio = hoy.getFullYear().toString().slice(-2);
+            return `${dia}${mes}${anio}`;
+        }
+
+        // Función principal para generar los formatos
+        function generarFormatos() {
+            // Usar valores por defecto si no se ingresan
+            const base = document.getElementById('base').value || "203";
+            const fecha = document.getElementById('fecha').value || obtenerFechaActual();
+
+            // Obtener la hora actual menos 10 minutos
+            const ahora = new Date();
+            ahora.setMinutes(ahora.getMinutes() - 10);
+            const horas = ahora.getHours().toString().padStart(2, '0');
+            const minutos = ahora.getMinutes().toString().padStart(2, '0');
+            const horaFormateada = `${horas}:${minutos}`;
+
+            // Generar formatos para R002, R003, R004
+            let resultado = `
+🔹 Identificación: ${base}-R002-${fecha}-${horaFormateada}
+• ph: ${document.getElementById('ph_R002').value}
+• Ca: ${formatearCa(document.getElementById('ca_R002').value)}
+-------------------------
+🔹 Identificación: ${base}-R003-${fecha}-${horaFormateada}
+• ph: ${document.getElementById('ph_R003').value}
+• Ca: ${formatearCa(document.getElementById('ca_R003').value)}
+-------------------------
+🔹 Identificación: ${base}-R004-${fecha}-${horaFormateada}
+• ph: ${document.getElementById('ph_R004').value}
+• Ca: ${formatearCa(document.getElementById('ca_R004').value)}
+-------------------------
+`;
+
+            // Agregar formatos para muestras adicionales seleccionadas
+            const muestrasAdicionales = [
+                { id: 'R001', phId: 'ph_R001', caId: 'ca_R001', liId: 'li_R001' },
+                { id: 'FP01A', phId: 'ph_FP01A', caId: 'ca_FP01A', liId: 'li_FP01A' },
+                { id: 'FP02A', phId: 'ph_FP02A', caId: 'ca_FP02A', liId: 'li_FP02A' },
+                { id: 'V009', phId: 'ph_V009', caId: 'ca_V009', liId: 'li_V009' },
+                { id: 'V010', phId: 'ph_V010', caId: 'ca_V010', liId: 'li_V010' },
+                { id: 'V011A', phId: 'ph_V011A', caId: 'ca_V011A', liId: 'li_V011A' },
+                { id: 'V011B', phId: 'ph_V011B', caId: 'ca_V011B', liId: 'li_V011B' },
+                { id: 'V011C', phId: 'ph_V011C', caId: 'ca_V011C', liId: 'li_V011C' }
+            ];
+
+            muestrasAdicionales.forEach(muestra => {
+                const checkbox = document.getElementById(`check_${muestra.id}`);
+                if (checkbox && checkbox.checked) {
+                    const ph = document.getElementById(muestra.phId).value;
+                    const ca = document.getElementById(muestra.caId).value;
+                    const li = document.getElementById(muestra.liId).value;
+                    resultado += `
+🔹 Identificación: ${base}-${muestra.id}-${fecha}-${horaFormateada}
+• ph: ${ph}
+• Ca: ${formatearCa(ca)}
+• Li: ${li} mg/L
+-------------------------
+`;
+                }
+            });
+
+            document.getElementById('resultado').value = resultado.trim();
+        }
+    </script>
+</body>
+</html>
